@@ -8,6 +8,7 @@
       menuButton.setAttribute('aria-expanded', String(isOpen));
       menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     });
+
     nav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
@@ -24,10 +25,12 @@
   const updateTopButton = () => {
     if (topButton) topButton.classList.toggle('visible', window.scrollY > 500);
   };
+
   window.addEventListener('scroll', updateTopButton, { passive: true });
   updateTopButton();
 
   const revealItems = document.querySelectorAll('.reveal');
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
@@ -37,6 +40,7 @@
         }
       });
     }, { threshold: 0.12 });
+
     revealItems.forEach((item) => observer.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
